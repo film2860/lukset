@@ -1333,6 +1333,8 @@ $)
       ( wi syl2im mpid pm2.43i ) AEAADEHABACDEJFGIKLM $.
   $}
 
+
+  
   $( Double negation elimination.  (Contributed by Lllllllllwith10ls,
      26-May-2026.)  (Proof shortened by film2860, 28-Jul-2026.) $)
   notnotr $p |- ( -. -. ph -> ph ) $=
@@ -1346,6 +1348,18 @@ $)
        Nguyen, 27-Dec-2022.) $)
     notnotri $p |- ph $=
       ( wn pm2.21i mt4 ) ACZCZABFGCBDE $.
+  $}
+
+  ${
+    notnotrd.1 $e |- ( ph -> -. -. ps ) $.
+    $( Deduction associated with ~ notnotr and ~ notnotri .  Double negation
+       elimination rule.  A translation of the natural deduction rule ` -. -. `
+       C , ` _G |- -. -. ps => _G |- ps ` ; see ~ natded .  This is Definition
+       NNC in [Pfenning] p. 17.  This rule is valid in classical logic (our
+       logic), but not in intuitionistic logic.  (Contributed by DAW,
+       8-Feb-2017.) $)
+    notnotrd $p |- ( ph -> ps ) $=
+      ( wn notnotr syl ) ABDDBCBEF $.
   $}
 
 
@@ -3923,6 +3937,27 @@ $)
       ( wa jca ) ABCDHEACDFGII $.
   $}
 
+  ${
+    anassd.1 $e |- ( ph -> ( ( ps /\ ch ) /\ th ) ) $.
+    $( Associative law for conjunction applied to consequent.  (Contributed by
+       Lllllllllwith10ls, 7-Aug-2026.) $)
+    anassd $p |- ( ph -> ( ps /\ ( ch /\ th ) ) ) $=
+      ( wa simpld simprd jca32 ) ABCDABCABCFZDEGZGABCKHAJDEHI $.
+  $}
+
+  ${
+    anassrd.1 $e |- ( ph -> ( ps /\ ( ch /\ th ) ) ) $.
+    $( Associative law for conjunction applied to consequent.  (Contributed by
+       Lllllllllwith10ls, 7-Aug-2026.) $)
+    anassrd $p |- ( ph -> ( ( ps /\ ch ) /\ th ) ) $=
+      ( wa simpld simprd jca31 ) ABCDABCDFZEGACDABJEHZGACDKHI $.
+  $}
+
+  $( Associative law for conjunction.  Theorem *4.32 of [WhiteheadRussell]
+     p. 118.  (Contributed by Lllllllllwith10ls, 7-Aug-2026.) $)
+  anass $p |- ( ( ( ph /\ ps ) /\ ch ) <-> ( ph /\ ( ps /\ ch ) ) ) $=
+    ( wa id anassd anassrd impbii ) ABDCDZABCDDZIABCIEFJABCJEGH $.
+
 
   $( Theorem *3.43 (Comp) of [WhiteheadRussell] p. 113.  (Contributed by
      Lllllllllwith10ls, 5-Aug-2026.) $)
@@ -4603,27 +4638,168 @@ $)
       ( wa anbi12i biancomi ) ACGDBABCDEFHI $.
   $}
 
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Logical strong conjunction
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  This section defines strong conjunction of two formulas, denoted by infix
+  " ` (x) ` " and read "and".  It is defined in terms of implication and negation,
+  this definition is equivalence to the one that exists in classical logic.
+
+  After the definition, we briefly introduce conversion of simple expressions
+  to and from conjunction.  Two simple operations called importation ( ~ imp )
+  and exportation ( ~ ex ) follow.  In the propositions-as-types
+  interpretation, they correspond to uncurrying and currying respectively. They
+  are foundational for this section.  Most of the theorems proved here trace
+  back to them, mostly indirectly, in a layered fashion, where more complex
+  expressions are built from simpler ones.  Here are some of these successive
+  layers:
+  importation and exportation,
+  commutativity and associativity laws,
+  adding antecedents and simplifying,
+  conjunction of consequents,
+  syllogisms,
+  etc.
+
+  As indicated in the "note on definitions" in the section comment for logical
+  equivalence, some theorems containing only implication, negation and
+  conjunction are placed in the section after disjunction since theirs proofs
+  use disjunction (although this is not required since definitions are
+  conservative, see said section comment).
+
+$)
+
+$( Declare connective for conjunction ("and"). $)
+  $c (x) $.  $( Wedge (read:  "and") $)
+
+  $( Extend wff definition to include conjunction ("and"). $)
+  wsa $a wff ( ph (x) ps ) $.
+
+  $( Define conjunction (logical "and").  Definition of [Margaris] p. 49.  When
+     both the left and right operand are true, the result is true; when either
+     is false, the result is false. 
+
+     This is our second use of the biconditional connective in a definition; we
+     use the biconditional connective in place of the traditional "<=def=>",
+     which means the same thing, except that we can manipulate the
+     biconditional connective directly in proofs rather than having to rely on
+     an informal definition substitution rule.  Note that if we mechanically
+     substitute ` -. ( ph -> -. ps ) ` for ` ( ph /\ ps ) ` , we end up with an
+     instance of previously proved theorem ~ biid .  This is the justification
+     for the definition, along with the fact that it introduces a new symbol
+     ` /\ ` .  Contrast with ` \/ ` ( ~ df-or ), ` -> ` ( ~ wi ), ` -/\ `
+     ( ~ df-nan ), and ` \/_ ` ( ~ df-xor ).  (Contributed by NM,
+     5-Jan-1993.) $)
+  df-san $a |- ( ( ph (x) ps ) <-> -. ( ph -> -. ps ) ) $.
+
+  $( Theorem *4.63 of [WhiteheadRussell] p. 120.  (Contributed by NM,
+     3-Jan-2005.) $)
+  pm4.63s $p |- ( -. ( ph -> -. ps ) <-> ( ph (x) ps ) ) $=
+    ( wsa wn wi df-san bicomi ) ABCABDEDABFG $.
+
+  $( Theorem *4.67 of [WhiteheadRussell] p. 120.  (Contributed by NM,
+     3-Jan-2005.) $)
+  pm4.67s $p |- ( -. ( -. ph -> -. ps ) <-> ( -. ph (x) ps ) ) $=
+    ( wn pm4.63s ) ACBD $.
+
+  $( Express an implication in terms of a negated conjunction.  (Contributed by
+     NM, 9-Apr-1994.) $)
+  imnsan $p |- ( ( ph -> -. ps ) <-> -. ( ph (x) ps ) ) $=
+    ( wsa wn wi df-san con2bii ) ABCABDEABFG $.
 
   ${
-    anassd.1 $e |- ( ph -> ( ( ps /\ ch ) /\ th ) ) $.
-    $( Associative law for conjunction applied to consequent.  (Contributed by
-       Lllllllllwith10ls, 7-Aug-2026.) $)
-    anassd $p |- ( ph -> ( ps /\ ( ch /\ th ) ) ) $=
-      ( wa simpld simprd jca32 ) ABCDABCABCFZDEGZGABCKHAJDEHI $.
+    imnsani.1 $e |- -. ( ph (x) ps ) $.
+    $( Infer an implication from a negated conjunction.  (Contributed by Mario
+       Carneiro, 28-Sep-2015.) $)
+    imnsani $p |- ( ph -> -. ps ) $=
+      ( wn wi wsa imnsan mpbir ) ABDEABFDCABGH $.
+  $}
+
+  $( Implication in terms of conjunction and negation.  Theorem 3.4(27) of
+     [Stoll] p. 176.  (Contributed by NM, 12-Mar-1993.)  (Proof shortened by
+     Wolf Lammen, 30-Oct-2012.) $)
+  imsan $p |- ( ( ph -> ps ) <-> -. ( ph (x) -. ps ) ) $=
+    ( wi wn wsa notnotb imbi2i imnsan bitri ) ABCABDZDZCAJEDBKABFGAJHI $.
+
+  $( Law of noncontradiction.  Theorem *3.24 of [WhiteheadRussell] p. 111 (who
+     call it the "law of contradiction").  (Contributed by NM, 16-Sep-1993.)
+     (Proof shortened by Wolf Lammen, 24-Nov-2012.) $)
+  pm3.24s $p |- -. ( ph (x) -. ph ) $=
+    ( wi wn wsa id imsan mpbi ) AABAACDCAEAAFG $.
+
+  $( Express a conjunction in terms of a negated implication.  (Contributed by
+     NM, 2-Aug-1994.) $)
+  sannim $p |- ( ( ph (x) -. ps ) <-> -. ( ph -> ps ) ) $=
+    ( wi wn wsa imsan con2bii ) ABCABDEABFG $.
+
+  $( Theorem *4.61 of [WhiteheadRussell] p. 120.  (Contributed by NM,
+     3-Jan-2005.) $)
+  pm4.61s $p |- ( -. ( ph -> ps ) <-> ( ph (x) -. ps ) ) $=
+    ( wn wsa wi sannim bicomi ) ABCDABECABFG $.
+
+  $( Theorem *4.65 of [WhiteheadRussell] p. 120.  (Contributed by NM,
+     3-Jan-2005.) $)
+  pm4.65s $p |- ( -. ( -. ph -> ps ) <-> ( -. ph (x) -. ps ) ) $=
+    ( wn pm4.61s ) ACBD $.
+
+  ${
+    imp.1 $e |- ( ph -> ( ps -> ch ) ) $.
+    $( Importation inference.  (Contributed by NM, 3-Jan-1993.)  (Proof
+       shortened by Eric Schmidt, 22-Dec-2006.) $)
+    imp $p |- ( ( ph (x) ps ) -> ch ) $=
+      ( wsa wn wi df-san impi sylbi ) ABEABFGFCABHABCDIJ $.
+
+    $( Importation inference with commuted antecedents.  (Contributed by NM,
+       25-May-2005.) $)
+    impcom $p |- ( ( ps (x) ph ) -> ch ) $=
+      ( com12 imp ) BACABCDEF $.
   $}
 
   ${
-    anassrd.1 $e |- ( ph -> ( ps /\ ( ch /\ th ) ) ) $.
-    $( Associative law for conjunction applied to consequent.  (Contributed by
-       Lllllllllwith10ls, 7-Aug-2026.) $)
-    anassrd $p |- ( ph -> ( ( ps /\ ch ) /\ th ) ) $=
-      ( wa simpld simprd jca31 ) ABCDABCDFZEGACDABJEHZGACDKHI $.
+    con3dimp.1 $e |- ( ph -> ( ps -> ch ) ) $.
+    $( Variant of ~ con3d with importation.  (Contributed by Jonathan Ben-Naim,
+       3-Jun-2011.) $)
+    con3dimp $p |- ( ( ph (x) -. ch ) -> -. ps ) $=
+      ( wn con3d imp ) ACEBEABCDFG $.
   $}
 
-  $( Associative law for conjunction.  Theorem *4.32 of [WhiteheadRussell]
-     p. 118.  (Contributed by Lllllllllwith10ls, 7-Aug-2026.) $)
-  anass $p |- ( ( ( ph /\ ps ) /\ ch ) <-> ( ph /\ ( ps /\ ch ) ) ) $=
-    ( wa id anassd anassrd impbii ) ABDCDZABCDDZIABCIEFJABCJEGH $.
+  ${
+    mpnsanrd.1 $e |- ( ph -> ps ) $.
+    mpnsanrd.2 $e |- ( ph -> -. ( ps (x) ch ) ) $.
+    $( Eliminate the right side of a negated conjunction in an implication.
+       (Contributed by ML, 17-Oct-2020.) $)
+    mpnsanrd $p |- ( ph -> ( ph -> -. ch ) ) $=
+      ( wn wsa wi imnsan sylibr mpd ) ABCFZDABCGFBLHEBCIJK $.
+  $}
+
+  ${
+    impd.1 $e |- ( ph -> ( ps -> ( ch -> th ) ) ) $.
+    $( Importation deduction.  (Contributed by NM, 31-Mar-1994.) $)
+    impd $p |- ( ph -> ( ( ps (x) ch ) -> th ) ) $=
+      ( wsa wi com3l imp com12 ) BCFADBCADGABCDEHIJ $.
+
+    $( Importation deduction with commuted antecedents.  (Contributed by Peter
+       Mazsa, 24-Sep-2022.)  (Proof shortened by Wolf Lammen, 22-Oct-2022.) $)
+    impcomd $p |- ( ph -> ( ( ch (x) ps ) -> th ) ) $=
+      ( com23 impd ) ACBDABCDEFG $.
+  $}
+
+  ${
+    ex.1 $e |- ( ( ph (x) ps ) -> ch ) $.
+    $( Exportation inference.  (This theorem used to be labeled "exp" but was
+       changed to "ex" so as not to conflict with the math token "exp", per the
+       June 2006 Metamath spec change.)  A translation of natural deduction
+       rule ` -> ` I ( ` -> ` introduction), see ~ natded .  (Contributed by
+       NM, 3-Jan-1993.)  (Proof shortened by Eric Schmidt, 22-Dec-2006.) $)
+    ex $p |- ( ph -> ( ps -> ch ) ) $=
+      ( wn wi wsa df-san sylbir expi ) ABCABEFEABGCABHDIJ $.
+
+    $( Exportation inference with commuted antecedents.  (Contributed by NM,
+       25-May-2005.) $)
+    expcom $p |- ( ps -> ( ph -> ch ) ) $=
+      ( ex com12 ) ABCABCDEF $.
+  $}
 
 
 $(
@@ -4634,9 +4810,9 @@ $(
   This section defines disjunction of two formulas, denoted by infix " ` \/ ` "
   and read "or".  It is defined in terms of implication and negation, which is
   possible in classical logic (but not in intuitionistic logic: see iset.mm).
-  This section contains only theorems proved without ~ df-an (theorems
+  This section contains only theorems proved without {TODO} df-an (theorems
   that are
-  proved using ~ df-an are deferred to the next section).
+  proved using {TODO} df-an are deferred to the next section).
   Basic theorems that
   help simplifying and applying disjunction are ~ olc , ~ orc , and ~ orcom .
 
@@ -4649,12 +4825,12 @@ $(
   sufficient to develop all propositional calculus of the logic (together with
   implication and negation).  In practice, conjunction is more efficient, its
   big advantage being the possibility to use it to group antecedents in a
-  convenient way, using ~ expw as noted in the previous
+  convenient way, using {TODO} imp and {TODO} ex as noted in the previous
   section.
 
-  An illustration of the conservativity of ~ df-an is given by
+  An illustration of the conservativity of {TODO} df-an is given by
   {TODO} orim12dALT ,
-  which is an alternate proof of {TODO} orim12d not using ~ df-an .
+  which is an alternate proof of {TODO} orim12d not using {TODO} df-an .
 
 $)
 
@@ -4696,8 +4872,8 @@ $)
     $( Inference disjoining the antecedents of two implications.  (Contributed
        by Lllllllllwith10ls, 19-Jun-2026.) $)
     jaoi $p |- ( ( ph \/ ch ) -> ps ) $=
-      ( wo wi pm2.53 ax-i3 ai2i pm2.54 3syl mpisyl ) ACFZABFZABGZBNACGCGCAGZAGZ
-      OACHACIRBAGZAGPBGOSQACBAEJJBAIABKLLDABHM $.
+      ( wo wi pm2.53 ax-i3 ai2i pm2.54 3syl mpisyl ) ACFZABFZABGZBNACGCGCAGZA
+      GZOACHACIRBAGZAGPBGOSQACBAEJJBAIABKLLDABHM $.
   $}
 
   ${
@@ -5073,10 +5249,10 @@ $)
 
   ${
     biorfi.1 $e |- -. ph $.
-    $( The dual of ~ biorf is not {TODO} biantr but ~ iba (and ~ ibar ).  So
-       there should also be a "biorfr".  (Note that these four statements can
-       actually be strengthened to biconditionals.)  (Contributed by BJ,
-       26-Oct-2019.) $)
+    $( The dual of ~ biorf is not {TODO} biantr but {TODO} iba (and {TODO}
+       ibar ).  So there should also be a "biorfr".  (Note that these four
+       statements can actually be strengthened to biconditionals.)
+       (Contributed by BJ, 26-Oct-2019.) $)
     biorfi $p |- ( ps <-> ( ph \/ ps ) ) $=
       ( wn wo wb biorf ax-mp ) ADBABEFCABGH $.
 
@@ -5117,10 +5293,10 @@ $( Some expressions connecting implication and disjunction. $)
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-  Strong disjunction
+  Logical strong disjunction
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-  This section defines disjunction of two formulas, denoted by infix
+  This section defines strong disjunction of two formulas, denoted by infix
   " ` (+) ` ".
 
 $)
@@ -5361,8 +5537,15 @@ $)
     ( solc ) AAB $.
 
   $( Axiom *1.2 of [WhiteheadRussell] p. 96, which they call "Taut".
-     (Contributed by Lllllllllwith10ls, 26-Jun-2026.) $)
+     (Contributed by Lllllllllwith10ls, 26-Jun-2026.) (Shorten by film2860, 8-Aug-2026.) $)
   pm1.2s $p |- ( ( ( ph (+) ph ) (+) ph ) -> ( ph (+) ph ) ) $=
+    ( wso wn pm2.53s con3i ai2i con1 con3 imim2i pm2.43n con4 4syl 3syl sorrd
+    wi ) AABZABZAAQPCZAOACZAOZCZAOZTPADUARAPTAADEFUBSTOSSSCOZOUCTTAGTUCSSAHISJA
+    SKLMN $.
+
+  $( Axiom *1.2 of [WhiteheadRussell] p. 96, which they call "Taut".
+     (Contributed by Lllllllllwith10ls, 26-Jun-2026.) $)
+  pm1.2sOLD $p |- ( ( ( ph (+) ph ) (+) ph ) -> ( ph (+) ph ) ) $=
     ( wso wn wi pm2.53s con3i ai2i con1 wo id con2 mpi pm2.54 ax-i4 orri pm2.32
     syl pm1.4 mp2b ori pm1.5 pm2.4 ax-mp 4syl sorrd ) AABZABZAAUGUFCZADACZADZCZ
     ADUIUJDUJUFAEUKUHAUFUJAAEFGUJAHUIUJUIUIUJIZIULUIULUIULDAAADZCZDZULDULUOUIUL
@@ -5505,15 +5688,347 @@ $)
       ( wn wpos wnec wi df-pos con4 sylbi com12 con2d df-nec imbitrrdi ) AAABZC
       ZBADANANAMNMBMEAMEMFMAGHIJAKL $. $)
 
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  True and false constants
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
 
 
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Universal quantifier for use by df-tru
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+
+  Even though it is not ordinarily part of propositional calculus, the
+  universal quantifier ` A. ` is introduced here so that the soundness of
+  Definition ~ df-tru can be checked by the same algorithm that is used for
+  predicate calculus.  Its first real use is in Definition ~ df-ex in the
+  predicate calculus section below.  For those who want propositional calculus
+  to be self-contained, i.e., to use wff variables only, the alternate
+  Definition ~ dftru2 may be adopted and this subsection moved down to the
+  start of the subsection with ~ wex below.  However, the use of ~ dftru2 as a
+  definition requires a more elaborate definition checking algorithm that we
+  prefer to avoid.
+
+$)
+
+  $( Declare new symbols needed for predicate calculus. $)
+  $c A. $.  $( "inverted A" universal quantifier (read:  "for all") $)
+  $c setvar $.  $( Individual variable type (read:  "the following is an
+                   individual (set) variable") $)
+
+  $( Add 'setvar' as a typecode for bound variables. $)
+  $( $j syntax 'setvar'; bound 'setvar'; $)
+
+  $( Declare the color of setvar variables. $)
+  $( $j
+    varcolorcode "setvar" as "FF0000";
+    altvarcolorcode "setvar" as "FF0000";
+  $)
+
+  ${
+    $v x $.
+    $( Let ` x ` be an individual variable (temporary declaration). $)
+    vx.wal $f setvar x $.
+    $( Extend wff definition to include the universal quantifier ("for all").
+       ` A. x ph ` is read " ` ph ` (phi) is true for all ` x ` ".  Typically,
+       in its final application ` ph ` would be replaced with a wff containing
+       a (free) occurrence of the variable ` x ` , for example ` x = y ` .  In
+       a universe with a finite number of objects, "for all" is equivalent to a
+       big conjunction (AND) with one wff for each possible case of ` x ` .
+       When the universe is infinite (as with set theory), such a
+       propositional-calculus equivalent is not possible because an infinitely
+       long formula has no meaning, but conceptually the idea is the same. $)
+    wal $a wff A. x ph $.
+
+    $( Register the universal quantifier 'A.' as a primitive expression
+       (lacking a definition). $)
+    $( $j primitive 'wal'; $)
+  $}
 
 
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Equality predicate for use by df-tru
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+
+  Even though it is not ordinarily part of propositional calculus, the equality
+  predicate ` = ` is introduced here so that the soundness of definition
+  ~ df-tru can be checked by the same algorithm as is used for predicate
+  calculus.  Its first real use is in Theorem ~ weq in the predicate calculus
+  section below.  For those who want propositional calculus to be
+  self-contained, i.e., to use wff variables only, the alternate definition
+  ~ dftru2 may be adopted and this subsection moved down to just above ~ weq
+  below.  However, the use of ~ dftru2 as a definition requires a more
+  elaborate definition checking algorithm that we prefer to avoid.
+
+$)
+
+  $c class $.
+
+  $( Add 'class' as a typecode. $)
+  $( $j syntax 'class'; $)
+
+  $( Declare the color of class variables. $)
+  $( $j
+    varcolorcode "class" as "CC33CC";
+    altvarcolorcode "class" as "CC33CC";
+  $)
+
+  ${
+    $v x $.
+    $( Let ` x ` be an individual variable (temporary declaration). $)
+    vx.cv $f setvar x $.
+    $( This syntax construction states that a variable ` x ` , which has been
+       declared to be a setvar variable by $f statement vx, is also a class
+       expression.  This can be justified informally as follows.  We know that
+       the class builder ` { y | y e. x } ` is a class by ~ cab .  Since (when
+       ` y ` is distinct from ` x ` ) we have ` x = { y | y e. x } ` by
+       ~ cvjust , we can argue that the syntax " ` class x ` " can be viewed as
+       an abbreviation for " ` class { y | y e. x } ` ".  See the discussion
+       under the definition of class in [Jech] p. 4 showing that "Every set can
+       be considered to be a class".
+
+       While it is tempting and perhaps occasionally useful to view ~ cv as a
+       "type conversion" from a setvar variable to a class variable, keep in
+       mind that ~ cv is intrinsically no different from any other
+       class-building syntax such as ~ cab , ~ cun , or ~ c0 .
+
+       For a general discussion of the theory of classes and the role of ~ cv ,
+       see ~ mmset.html#class .
+
+       (The description above applies to set theory, not predicate calculus.
+       The purpose of introducing ` class x ` here, and not in set theory where
+       it belongs, is to allow to express, i.e., "prove", the ~ weq of
+       predicate calculus from the ~ wceq of set theory, so that we do not
+       overload the ` = ` connective with two syntax definitions.  This is done
+       to prevent ambiguity that would complicate some Metamath parsers.) $)
+    cv $a class x $.
+
+    $( Register set-to-class promotion as a primitive expression (lacking a
+       definition). $)
+    $( $j primitive 'cv'; $)
+  $}
+
+  $( Declare the equality predicate symbol. $)
+  $c = $.  $( Equal sign (read:  'is equal to') $)
+
+  ${
+    $v A $.
+    $v B $.
+    $( Temporary declarations of ` A ` and ` B ` . $)
+    cA.wceq $f class A $.
+    cB.wceq $f class B $.
+    $( Extend wff definition to include class equality.
+
+       For a general discussion of the theory of classes, see
+       ~ mmset.html#class .
+
+       (The purpose of introducing ` wff A = B ` here, and not in set theory
+       where it belongs, is to allow to express, i.e., "prove", the ~ weq of
+       predicate calculus in terms of the ~ wceq of set theory, so that we do
+       not "overload" the ` = ` connective with two syntax definitions.  This
+       is done to prevent ambiguity that would complicate some Metamath
+       parsers.  For example, some parsers - although not the Metamath program
+       - stumble on the fact that the ` = ` in ` x = y ` could be the ` = ` of
+       either ~ weq or ~ wceq , although mathematically it makes no difference.
+       The class variables ` A ` and ` B ` are introduced temporarily for the
+       purpose of this definition but otherwise not used in predicate calculus.
+       See ~ df-cleq for more information on the set theory usage of
+       ~ wceq .) $)
+    wceq $a wff A = B $.
+
+    $( Register class equality as a primitive expression (lacking a
+       definition). $)
+    $( $j primitive 'wceq'; $)
+  $}
 
 
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The true constant
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
 
+  $c T. $.  $( Symbol for the true constant. $)
 
+  $( The constant ` T. ` is a wff. $)
+  wtru $a wff T. $.
 
+  ${
+    $v x $.
+    $v y $.
+    $( Temporary declarations of ` x ` and ` y ` for local use by ~ df-tru .
+       These will be redeclared globally in the predicate calculus section. $)
+    vx.tru $f setvar x $.
+    vy.tru $f setvar y $.
+    $( Soundness justification theorem for ~ df-tru .  Instance of
+       ~ monothetic .  (Contributed by Mario Carneiro, 17-Nov-2013.)  (Revised
+       by NM, 11-Jul-2019.) $)
+    trujust $p |- ( ( A. x x = x -> A. x x = x )
+                <-> ( A. y y = y -> A. y y = y ) ) $=
+      ( cv wceq wal monothetic ) ACZGDAEBCZHDBEF $.
+
+    $( Definition of the truth value "true", or "verum", denoted by ` T. ` .
+       In this definition, an instance of ~ id is used as the definiens,
+       although any tautology, such as an axiom, can be used in its place.
+       This particular instance of ~ id was chosen so this definition can be
+       checked by the same algorithm that is used for predicate calculus.  This
+       definition should be referenced directly only by ~ tru , and other
+       proofs should use ~ tru instead of this definition, since there are many
+       alternate ways to define ` T. ` .  (Contributed by Anthony Hart,
+       13-Oct-2010.)  (Revised by NM, 11-Jul-2019.)  Use ~ tru instead.
+       (New usage is discouraged.) $)
+    df-tru $a |- ( T. <-> ( A. x x = x -> A. x x = x ) ) $.
+
+    $( The truth value ` T. ` is provable.  (Contributed by Anthony Hart,
+       13-Oct-2010.) $)
+    tru $p |- T. $=
+      ( vx.tru wtru cv wceq wal wi id df-tru mpbir ) BACZJDAEZKFKGAHI $.
+  $}
+
+  $( An alternate definition of "true" (see comment of ~ df-tru ).  The
+     associated justification theorem is ~ monothetic .  (Contributed by
+     Anthony Hart, 13-Oct-2010.)  (Revised by BJ, 12-Jul-2019.)  Use ~ tru
+     instead.  (New usage is discouraged.) $)
+  dftru2 $p |- ( T. <-> ( ph -> ph ) ) $=
+    ( wtru wi tru id 2th ) BAACDAEF $.
+
+  $( A proposition is equivalent to it being implied by ` T. ` .  Closed form
+     of ~ mptru .  Dual of ~ dfnot .  It is to ~ tbtru what ~ a1bi is to
+     ~ tbt .  (Contributed by BJ, 26-Oct-2019.) $)
+  trut $p |- ( ph <-> ( T. -> ph ) ) $=
+    ( wtru tru a1bi ) BACD $.
+
+  ${
+    mptru.1 $e |- ( T. -> ph ) $.
+    $( Eliminate ` T. ` as an antecedent.  A proposition implied by ` T. ` is
+       true.  This is modus ponens ~ ax-mp when the minor hypothesis is ` T. `
+       (which holds by ~ tru ).  (Contributed by Mario Carneiro,
+       13-Mar-2014.) $)
+    mptru $p |- ph $=
+      ( wtru tru ax-mp ) CADBE $.
+  $}
+
+  $( A proposition is equivalent to itself being equivalent to ` T. ` .
+     (Contributed by Anthony Hart, 14-Aug-2011.) $)
+  tbtru $p |- ( ph <-> ( ph <-> T. ) ) $=
+    ( wtru tru tbt ) BACD $.
+
+  ${
+    bitru.1 $e |- ph $.
+    $( A theorem is equivalent to truth.  (Contributed by Mario Carneiro,
+       9-May-2015.) $)
+    bitru $p |- ( ph <-> T. ) $=
+      ( wtru tru 2th ) ACBDE $.
+  $}
+
+  $( Anything implies ` T. ` .  Dual statement of ~ falim .  Deduction form of
+     ~ tru .  Note on naming: in 2022, the theorem now known as ~ mptru was
+     renamed from trud so if you are reading documentation written before that
+     time, references to trud refer to what is now ~ mptru .  (Contributed by
+     FL, 20-Mar-2011.)  (Proof shortened by Anthony Hart, 1-Aug-2011.) $)
+  trud $p |- ( ph -> T. ) $=
+    ( wtru tru a1i ) BACD $.
+
+  $( True can be removed from a conjunction.  (Contributed by FL, 20-Mar-2011.)
+     (Proof shortened by Wolf Lammen, 21-Jul-2019.) $)
+  truan $p |- ( ( T. /\ ph ) <-> ph ) $=
+    ( wtru wa tru biantrur bicomi ) ABACBADEF $.
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The false constant
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c F. $.  $( Symbol for the false constant. $)
+
+  $( The constant ` F. ` is a wff. $)
+  wfal $a wff F. $.
+
+  $( Definition of the truth value "false", or "falsum", denoted by ` F. ` .
+     See also ~ df-tru .  (Contributed by Anthony Hart, 22-Oct-2010.) $)
+  df-fal $a |- ( F. <-> -. T. ) $.
+
+  $( The truth value ` F. ` is refutable.  (Contributed by Anthony Hart,
+     22-Oct-2010.)  (Proof shortened by Mel L. O'Cat, 11-Mar-2012.) $)
+  fal $p |- -. F. $=
+    ( wfal wtru wn tru notnoti df-fal mtbir ) ABCBDEFG $.
+
+  $( The negation of a proposition is equivalent to itself being equivalent to
+     ` F. ` .  (Contributed by Anthony Hart, 14-Aug-2011.) $)
+  nbfal $p |- ( -. ph <-> ( ph <-> F. ) ) $=
+    ( wfal fal nbn ) BACD $.
+
+  ${
+    bifal.1 $e |- -. ph $.
+    $( A contradiction is equivalent to falsehood.  (Contributed by Mario
+       Carneiro, 9-May-2015.) $)
+    bifal $p |- ( ph <-> F. ) $=
+      ( wfal fal 2false ) ACBDE $.
+  $}
+
+  $( The truth value ` F. ` implies anything.  Also called the "principle of
+     explosion", or "ex falso [[sequitur]] quodlibet" (Latin for "from
+     falsehood, anything [[follows]]").  Dual statement of ~ trud .
+     (Contributed by FL, 20-Mar-2011.)  (Proof shortened by Anthony Hart,
+     1-Aug-2011.) $)
+  falim $p |- ( F. -> ph ) $=
+    ( wfal fal pm2.21i ) BACD $.
+
+  $( The truth value ` F. ` implies anything.  (Contributed by Mario Carneiro,
+     9-Feb-2017.) $)
+  falimd $p |- ( ( ph /\ F. ) -> ps ) $=
+    ( wfal falim adantl ) CBABDE $.
+
+  $( Given falsum ` F. ` , we can define the negation of a wff ` ph ` as the
+     statement that ` F. ` follows from assuming ` ph ` .  (Contributed by
+     Mario Carneiro, 9-Feb-2017.)  (Proof shortened by Wolf Lammen,
+     21-Jul-2019.) $)
+  dfnot $p |- ( -. ph <-> ( ph -> F. ) ) $=
+    ( wfal wn wi wb fal mtt ax-mp ) BCACABDEFBAGH $.
+
+  ${
+    inegd.1 $e |- ( ( ph (x) ps ) -> F. ) $.
+    $( Negation introduction rule from natural deduction.  (Contributed by
+       Mario Carneiro, 9-Feb-2017.) $)
+    inegd $p |- ( ph -> -. ps ) $=
+      ( wfal wi wn ex dfnot sylibr ) ABDEBFABDCGBHI $.
+  $}
+
+  ${
+    efald.1 $e |- ( ( ph (x) -. ps ) -> F. ) $.
+    $( Deduction based on reductio ad absurdum.  (Contributed by Mario
+       Carneiro, 9-Feb-2017.) $)
+    efald $p |- ( ph -> ps ) $=
+      ( wn inegd notnotrd ) ABABDCEF $.
+  $}
+
+  ${
+    pm2.21fal.1 $e |- ( ph -> ps ) $.
+    pm2.21fal.2 $e |- ( ph -> -. ps ) $.
+    $( If a wff and its negation are provable, then falsum is provable.
+       (Contributed by Mario Carneiro, 9-Feb-2017.) $)
+    pm2.21fal $p |- ( ph -> ( ph -> F. ) ) $=
+      ( wfal pm2.21dd ) ABECDF $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The unknown constant
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c 1/2 $.  $( Symbol for the unknown constant. $)
+
+  $( The constant ` 1/2 ` is a wff. $)
+  wun $a wff 1/2 $.
+
+  $( Definition of the truth value "unknown", or "half-truth", denoted by ` 1/2 ` .
+     See also ~ df-tru and ~ df-fal .  (Contributed by film2860, 11-Aug-2026.) $)
+  df-un $a |- ( 1/2 <-> ( ph <-> -. ph ) ) $.
 
 
 
@@ -5742,7 +6257,7 @@ htmldef "-\/" as
   althtmldef "-\/" as
     ' <span>&#xFE0E;</span> ';
   latexdef "-\/" as "\mathrel{\overline{\vee}}";
-
+  
 htmldef "T." as
     " <IMG SRC='top.gif' WIDTH=11 HEIGHT=19 ALT='T.' TITLE='T.'> ";
   althtmldef "T." as '&#x22A4;';
@@ -5751,6 +6266,71 @@ htmldef "F." as
     " <IMG SRC='perp.gif' WIDTH=11 HEIGHT=19 ALT='F.' TITLE='F.'> ";
   althtmldef "F." as '&perp;';
   latexdef "F." as "\bot";
+htmldef "hadd" as "hadd";
+  althtmldef "hadd" as "hadd";
+  latexdef "hadd" as "\text{ hadd }";
+htmldef "cadd" as "cadd";
+  althtmldef "cadd" as "cadd";
+  latexdef "cadd" as "\text{ cadd }";
+htmldef "A." as
+    "<IMG SRC='forall.gif' WIDTH=10 HEIGHT=19 ALT=' A.' TITLE='A.'>";
+  althtmldef "A." as '&forall;'; /* &#8704; */
+    /* 2-Jan-2016 reverted sans-serif */
+  latexdef "A." as "\forall";
+htmldef "setvar" as
+    "<IMG SRC='_setvar.gif' WIDTH=40 HEIGHT=19 ALT=' setvar' TITLE='setvar'> ";
+  althtmldef
+    "setvar" as '<SPAN CLASS=typecode STYLE="color:gray">setvar </SPAN>';
+  latexdef "setvar" as "\mathrm{setvar}";
+htmldef "x" as "<IMG SRC='_x.gif' WIDTH=10 HEIGHT=19 ALT=' x' TITLE='x'>";
+  /* http://www.unicode.org/charts/PDF/U1D400.pdf has math italic Unicode */
+  althtmldef "x" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D465;</SPAN>';
+  latexdef "x" as "x";
+htmldef "y" as "<IMG SRC='_y.gif' WIDTH=9 HEIGHT=19 ALT=' y' TITLE='y'>";
+  althtmldef "y" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D466;</SPAN>';
+  latexdef "y" as "y";
+htmldef "z" as "<IMG SRC='_z.gif' WIDTH=9 HEIGHT=19 ALT=' z' TITLE='z'>";
+  althtmldef "z" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D467;</SPAN>';
+  latexdef "z" as "z";
+htmldef "w" as "<IMG SRC='_w.gif' WIDTH=12 HEIGHT=19 ALT=' w' TITLE='w'>";
+  althtmldef "w" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D464;</SPAN>';
+  latexdef "w" as "w";
+htmldef "v" as "<IMG SRC='_v.gif' WIDTH=9 HEIGHT=19 ALT=' v' TITLE='v'>";
+  althtmldef "v" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D463;</SPAN>';
+  latexdef "v" as "v";
+htmldef "u" as "<IMG SRC='_u.gif' WIDTH=10 HEIGHT=19 ALT=' u' TITLE='u'>";
+  althtmldef "u" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D462;</SPAN>';
+  latexdef "u" as "u";
+htmldef "t" as "<IMG SRC='_t.gif' WIDTH=7 HEIGHT=19 ALT=' t' TITLE='t'>";
+  althtmldef "t" as '<SPAN CLASS=setvar STYLE="color:red">&#x1D461;</SPAN>';
+  latexdef "t" as "t";
+htmldef "E." as
+    "<IMG SRC='exists.gif' WIDTH=9 HEIGHT=19 ALT=' E.' TITLE='E.'>";
+  althtmldef "E." as '&exist;'; /* &#8707; */
+    /* Without sans-serif, bad in Opera and way too big in FF3 */
+    /* 2-Jan-2016 reverted sans-serif */
+  latexdef "E." as "\exists";
+htmldef "F/" as
+    "<IMG SRC='finv.gif' WIDTH=9 HEIGHT=19 ALT=' F/' TITLE='F/'>";
+  althtmldef "F/" as "&#8498;";
+  latexdef "F/" as "\Finv";
+htmldef "class" as
+    "<IMG SRC='_class.gif' WIDTH=32 HEIGHT=19 ALT=' class' TITLE='class'> ";
+  althtmldef "class" as
+    '<SPAN CLASS=typecode STYLE="color:gray">class </SPAN>';
+  latexdef "class" as "\mathrm{class}";
+htmldef "=" as " <IMG SRC='eq.gif' WIDTH=12 HEIGHT=19 ALT=' =' TITLE='='> ";
+  althtmldef "=" as ' = '; /* &equals; */
+  latexdef "=" as "=";
+htmldef "e." as " <IMG SRC='in.gif' WIDTH=10 HEIGHT=19 ALT=' e.' TITLE='e.'> ";
+  althtmldef "e." as ' &isin; ';
+    /* 2-Jan-2016 reverted sans-serif */
+  latexdef "e." as "\in";
+htmldef "[" as "<IMG SRC='lbrack.gif' WIDTH=5 HEIGHT=19 ALT=' [' TITLE='['>";
+  althtmldef "[" as '['; /* &lsqb; */
+  latexdef "[" as "[";
+althtmldef "1/2" as '&#xBD;';
+  latexdef "1/2" as "1/2";
 /* End of typesetting definition section */
 $)
 $( End $[ set-typeset.mm $] $)
